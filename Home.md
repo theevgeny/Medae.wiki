@@ -6,7 +6,7 @@ Welcome to the **Medae** wiki — a modular data-driven game engine and runtime 
 
 ## 📚 Categories
 
-### 🛠️ [Get started developing with Medae](https://github.com/theevgeny/Medae/wiki/Start-develop-with-Medae)
+### 🛠️ [Get started developing with Medae](Start-develop-with-Medae)
 ### 📦 [File formats](Medae-file-formats)
 
 > 🚧 The wiki is actively being filled in. If something is missing, it’s because the engine is still in development. See [Road Map](https://github.com/theevgeny/Medae#%EF%B8%8F-road-map).
