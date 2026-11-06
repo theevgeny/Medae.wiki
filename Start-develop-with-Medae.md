@@ -30,7 +30,7 @@ make build          # or
 **Requirements:**
 
 - CMake **3.20+**
-- A compiler with **C++20** support (GCC 11+, Clang 13+, MSVC 2019 v14.28+)
+- A compiler with **C++23** support (GCC 13+, Clang 16+, MSVC 2022 v17.4+)
 
 The full list of dependencies is in the [repository README](https://github.com/theevgeny/Medae#-dependencies).
 
