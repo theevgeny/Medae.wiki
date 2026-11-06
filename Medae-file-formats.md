@@ -165,6 +165,57 @@ Here, object `root` rises by `+2` along Y and rotates by `90°` around Y over 1 
 
 ---
 
+## 4. `.malist` — MedaeAssetList
+
+A registry of assets: maps a logical **id** to a **relative path** and an **asset type**. Used by the server/client to resolve references (materials → textures, models → materials, etc.) without hardcoding paths in gameplay logic.
+
+> **⚠️ Exception to the general rule:** the header is `n <format_version>` — there is **no name field**, unlike other types. Only version `1.0` is accepted.
+
+### Commands
+
+| Command  | Arguments        | Purpose                                            |
+|----------|------------------|----------------------------------------------------|
+| `n`      | `version`        | Format version (only `1.0` supported)               |
+| `<type>` | `id "path"`      | Register an asset of the given type                 |
+
+Supported asset types:
+
+| Type string | AssetType    | Typical file        |
+|-------------|--------------|---------------------|
+| `model`     | `MODEL`      | `.mmod`             |
+| `animation` | `ANIMATION`  | `.manim`            |
+| `material`  | `MATERIAL`   | `.mmat`             |
+| `texture`   | `TEXTURE`    | `.png`              |
+
+### Validation rules
+
+- `id` must match `[a-zA-Z0-9_-]{1,64}`.
+- `path` must be a **valid relative path** (no absolute paths, no escaping the asset root).
+- The path may be wrapped in `"..."` — the parser splits tokens **respecting quotes**, so paths containing spaces are allowed: `model plane "models/my plane.mmod"`.
+- `id` must be **unique within the same type** (duplicates are rejected; the same id in different types is fine).
+
+### Example
+
+```malist
+n 1.0
+
+// Models
+model plane          "models/plane.mmod"
+model crate          "models/crate.mmod"
+
+// Materials
+material plane_mat   "materials/plane.mmat"
+material crate_mat   "materials/crate.mmat"
+
+// Textures
+texture plane_albedo "textures/plane_albedo.png"
+texture plane_nrm    "textures/plane_normal.png"
+
+// Animations
+animation plane_idle "anims/plane_idle.manim"
+
+---
+
 ## Summary table of extensions
 
 | Extension | Type |
@@ -172,3 +223,4 @@ Here, object `root` rises by `+2` along Y and rotates by `90°` around Y over 1 
 | `.mmod`    | Model + hierarchy |
 | `.mmat`    | Material |
 | `.manim`   | Animation |
+| `.malist`   | Assets list |
